@@ -1,0 +1,2309 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Penilaian Lomba Penataan Kelas - SDN 190 Cisaranten Kidul</title>
+<style>
+  :root {
+    --bg-base: #eef6ff;
+    --glass: rgba(255, 255, 255, 0.78);
+    --glass-strong: rgba(255, 255, 255, 0.92);
+    --glass-border: rgba(255, 255, 255, 0.88);
+    --line: rgba(15, 23, 42, 0.11);
+    --line-strong: rgba(15, 23, 42, 0.18);
+    --ink: #0f172a;
+    --ink-sub: #334155;
+    --ink-muted: #64748b;
+    --c-sky: #0284c7;
+    --c-cyan: #0891b2;
+    --c-teal: #0d9488;
+    --c-emerald: #059669;
+    --c-indigo: #4f46e5;
+    --c-violet: #7c3aed;
+    --c-amber: #d97706;
+    --c-rose: #e11d48;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  }
+
+  body {
+    min-height: 100vh;
+    color: var(--ink);
+    background-color: var(--bg-base);
+    background-image:
+      radial-gradient(at 8% 12%, rgba(56, 189, 248, 0.28) 0px, transparent 45%),
+      radial-gradient(at 92% 10%, rgba(45, 212, 191, 0.26) 0px, transparent 46%),
+      radial-gradient(at 84% 88%, rgba(167, 139, 250, 0.24) 0px, transparent 48%),
+      radial-gradient(at 18% 90%, rgba(251, 191, 36, 0.22) 0px, transparent 46%);
+    background-attachment: fixed;
+    line-height: 1.5;
+  }
+
+  .container {
+    max-width: 1380px;
+    margin: 0 auto;
+    padding: 20px;
+  }
+
+  /* LOGIN */
+  .login-wrap {
+    min-height: calc(100vh - 40px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+  }
+
+  .login-box {
+    width: 100%;
+    max-width: 455px;
+    background: var(--glass);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid var(--glass-border);
+    box-shadow:
+      0 22px 48px rgba(15, 23, 42, 0.10),
+      0 0 0 1px var(--line),
+      inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    border-radius: 24px;
+    padding: 34px 28px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .login-box::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 5px;
+    background: linear-gradient(90deg, var(--c-sky), var(--c-teal), var(--c-indigo), var(--c-amber));
+  }
+
+  .school-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.7px;
+    color: #ffffff;
+    background: linear-gradient(135deg, var(--c-sky), var(--c-indigo));
+    border-radius: 999px;
+    padding: 5px 13px;
+    margin-bottom: 12px;
+    box-shadow: 0 4px 12px rgba(2, 132, 199, 0.25);
+  }
+
+  .login-box h1 {
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -0.3px;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+
+  .login-box .desc {
+    font-size: 13.5px;
+    color: var(--ink-sub);
+    margin-bottom: 22px;
+  }
+
+  .form-group {
+    margin-bottom: 14px;
+  }
+
+  .form-group label {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--ink-sub);
+    margin-bottom: 6px;
+  }
+
+  .input-row {
+    display: flex;
+    gap: 8px;
+  }
+
+  .token-field {
+    flex: 1;
+    padding: 12px 14px;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--ink);
+    background: var(--glass-strong);
+    border: 1.5px solid var(--line-strong);
+    border-radius: 13px;
+    outline: none;
+  }
+
+  .token-field:focus {
+    border-color: var(--c-sky);
+    box-shadow: 0 0 0 4px rgba(2, 132, 199, 0.14);
+  }
+
+  .btn {
+    border: 1px solid transparent;
+    border-radius: 12px;
+    padding: 10px 16px;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    color: #ffffff;
+    background: linear-gradient(135deg, #475569, #334155);
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
+    transition: transform 0.12s ease, box-shadow 0.15s ease, filter 0.15s ease;
+  }
+
+  .btn:hover:not(:disabled) {
+    filter: brightness(1.06);
+    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.16);
+  }
+
+  .btn:active:not(:disabled) {
+    transform: scale(0.985);
+  }
+
+  .btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    box-shadow: none;
+  }
+
+  .btn-glass {
+    color: var(--ink);
+    background: var(--glass-strong);
+    border-color: var(--line-strong);
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+  }
+
+  .btn-eye {
+    color: var(--ink);
+    background: linear-gradient(135deg, #ffffff, #e0f2fe);
+    border-color: #bae6fd;
+    min-width: 100px;
+    box-shadow: 0 3px 10px rgba(2, 132, 199, 0.12);
+  }
+
+  .btn-enter {
+    width: 100%;
+    padding: 12.5px 16px;
+    font-size: 15px;
+    background: linear-gradient(135deg, var(--c-teal), var(--c-emerald));
+    box-shadow: 0 6px 18px rgba(13, 148, 136, 0.28);
+    margin-bottom: 10px;
+  }
+
+  .btn-share {
+    width: 100%;
+    background: linear-gradient(135deg, var(--c-sky), var(--c-indigo));
+    box-shadow: 0 6px 18px rgba(79, 70, 229, 0.24);
+  }
+
+  .btn-teal { background: linear-gradient(135deg, var(--c-teal), var(--c-emerald)); }
+  .btn-blue { background: linear-gradient(135deg, var(--c-sky), var(--c-cyan)); }
+  .btn-indigo { background: linear-gradient(135deg, var(--c-indigo), var(--c-violet)); }
+  .btn-amber { background: linear-gradient(135deg, #f59e0b, var(--c-amber)); }
+  .btn-red { background: linear-gradient(135deg, #f43f5e, var(--c-rose)); }
+
+  .alert-error {
+    margin-top: 12px;
+    padding: 10px 13px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #9f1239;
+    background: rgba(255, 228, 230, 0.9);
+    border: 1px solid #fecdd3;
+    display: none;
+  }
+
+  .helper-note {
+    margin-top: 14px;
+    font-size: 12px;
+    color: var(--ink-muted);
+    text-align: center;
+  }
+
+  /* GLASS PANELS */
+  .glass-panel {
+    background: var(--glass);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--glass-border);
+    box-shadow:
+      0 12px 30px rgba(15, 23, 42, 0.06),
+      0 0 0 1px var(--line),
+      inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    border-radius: 20px;
+  }
+
+  .header-bar {
+    padding: 16px 22px;
+    margin-bottom: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .header-bar::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--c-sky), var(--c-teal), var(--c-violet), var(--c-amber));
+  }
+
+  .header-bar h1 {
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.25px;
+    color: var(--ink);
+  }
+
+  .header-bar p {
+    font-size: 12.5px;
+    color: var(--ink-sub);
+  }
+
+  .header-badges {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .pill {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--line-strong);
+    background: var(--glass-strong);
+    color: var(--ink-sub);
+  }
+
+  .pill-role {
+    color: #ffffff;
+    background: linear-gradient(135deg, var(--c-sky), var(--c-indigo));
+    border-color: transparent;
+  }
+
+  .pill-open {
+    color: #065f46;
+    background: linear-gradient(135deg, #d1fae5, #ccfbf1);
+    border-color: #6ee7b7;
+  }
+
+  .pill-locked {
+    color: #9f1239;
+    background: linear-gradient(135deg, #ffe4e6, #fce7f3);
+    border-color: #fda4af;
+  }
+
+  .tabs-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .tab-item {
+    padding: 9px 16px;
+    border-radius: 12px;
+    border: 1px solid var(--glass-border);
+    background: var(--glass);
+    backdrop-filter: blur(10px);
+    color: var(--ink-sub);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
+  }
+
+  .tab-item.active {
+    background: linear-gradient(135deg, var(--c-sky), var(--c-indigo));
+    color: #ffffff;
+    border-color: transparent;
+    box-shadow: 0 6px 16px rgba(2, 132, 199, 0.25);
+  }
+
+  .day-bar {
+    padding: 12px 18px;
+    margin-bottom: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .day-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .day-chip {
+    padding: 6px 13px;
+    border-radius: 10px;
+    border: 1px solid var(--line-strong);
+    background: var(--glass-strong);
+    color: var(--ink-sub);
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .day-chip.active {
+    background: linear-gradient(135deg, var(--c-teal), var(--c-emerald));
+    border-color: transparent;
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(13, 148, 136, 0.24);
+  }
+
+  /* COLORFUL KPI CARDS */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .kpi-card {
+    padding: 16px 18px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .kpi-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+  }
+
+  .kpi-sky::before { background: linear-gradient(90deg, var(--c-sky), var(--c-cyan)); }
+  .kpi-teal::before { background: linear-gradient(90deg, var(--c-teal), var(--c-emerald)); }
+  .kpi-violet::before { background: linear-gradient(90deg, var(--c-indigo), var(--c-violet)); }
+  .kpi-amber::before { background: linear-gradient(90deg, #f59e0b, var(--c-rose)); }
+
+  .kpi-title {
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: var(--ink-muted);
+    margin-bottom: 6px;
+  }
+
+  .kpi-val {
+    font-size: 25px;
+    font-weight: 800;
+    color: var(--ink);
+    margin-bottom: 3px;
+  }
+
+  .kpi-desc {
+    font-size: 12px;
+    color: var(--ink-sub);
+  }
+
+  .card-panel {
+    padding: 18px 22px;
+    margin-bottom: 16px;
+  }
+
+  .panel-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 14px;
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+
+  /* PODIUM */
+  .podium-wrap {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    align-items: end;
+  }
+
+  @media (max-width: 760px) {
+    .podium-wrap {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .podium-box {
+    background: var(--glass-strong);
+    backdrop-filter: blur(10px);
+    border: 1.5px solid var(--glass-border);
+    border-radius: 16px;
+    padding: 16px;
+    text-align: center;
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.05);
+  }
+
+  .podium-box.rank-1 {
+    background: linear-gradient(160deg, rgba(254, 243, 199, 0.92), rgba(255, 255, 255, 0.95));
+    border-color: #fbbf24;
+    padding-top: 24px;
+    padding-bottom: 24px;
+    order: 2;
+  }
+
+  .podium-box.rank-2 {
+    background: linear-gradient(160deg, rgba(224, 242, 254, 0.9), rgba(255, 255, 255, 0.95));
+    border-color: #7dd3fc;
+    order: 1;
+  }
+
+  .podium-box.rank-3 {
+    background: linear-gradient(160deg, rgba(243, 232, 255, 0.9), rgba(255, 255, 255, 0.95));
+    border-color: #d8b4fe;
+    order: 3;
+  }
+
+  @media (max-width: 760px) {
+    .podium-box.rank-1,
+    .podium-box.rank-2,
+    .podium-box.rank-3 {
+      order: unset;
+      padding: 16px;
+    }
+  }
+
+  .podium-pos {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: #b45309;
+    margin-bottom: 4px;
+  }
+
+  .podium-name {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+
+  .podium-pts {
+    font-size: 22px;
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--c-teal), var(--c-indigo));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* TABLE */
+  .table-scroll {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--line-strong);
+    border-radius: 14px;
+    background: var(--glass-strong);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 1050px;
+    font-size: 13px;
+  }
+
+  th {
+    background: linear-gradient(180deg, #e0f2fe 0%, #f1f5f9 100%);
+    color: var(--ink);
+    font-weight: 800;
+    text-align: left;
+    padding: 11px 10px;
+    border-bottom: 1.5px solid var(--line-strong);
+  }
+
+  td {
+    padding: 9px 10px;
+    border-bottom: 1px solid var(--line);
+    color: var(--ink);
+    vertical-align: middle;
+  }
+
+  tr:nth-child(even) td {
+    background-color: rgba(240, 249, 255, 0.55);
+  }
+
+  tr:hover td {
+    background-color: rgba(224, 242, 254, 0.45);
+  }
+
+  .num-input {
+    width: 68px;
+    padding: 6px 8px;
+    border-radius: 9px;
+    border: 1.5px solid var(--line-strong);
+    background-color: #ffffff;
+    color: var(--ink);
+    font-weight: 700;
+    text-align: center;
+  }
+
+  .num-input:focus {
+    outline: none;
+    border-color: var(--c-sky);
+    box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.14);
+  }
+
+  .txt-input {
+    width: 100%;
+    min-width: 145px;
+    padding: 7px 10px;
+    border-radius: 9px;
+    border: 1.5px solid var(--line-strong);
+    background-color: #ffffff;
+    color: var(--ink);
+    font-size: 12.5px;
+  }
+
+  .txt-input:focus {
+    outline: none;
+    border-color: var(--c-sky);
+    box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.14);
+  }
+
+  .badge-ok {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #065f46;
+    background: linear-gradient(135deg, #d1fae5, #ccfbf1);
+    border: 1px solid #6ee7b7;
+  }
+
+  .badge-wait {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #92400e;
+    background: linear-gradient(135deg, #fef3c7, #ffedd5);
+    border: 1px solid #fcd34d;
+  }
+
+  .badge-accum {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 800;
+    color: #ffffff;
+    background: linear-gradient(135deg, var(--c-indigo), var(--c-violet));
+    box-shadow: 0 3px 10px rgba(79, 70, 229, 0.22);
+  }
+
+  .badge-pred {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 9px;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #075985;
+    background: linear-gradient(135deg, #e0f2fe, #cffafe);
+    border: 1px solid #7dd3fc;
+  }
+
+  .sub-days {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink-muted);
+  }
+
+  .btn-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .settings-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+  }
+
+  .class-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 10px;
+    margin-top: 10px;
+  }
+
+  .code-preview {
+    background-color: #0f172a;
+    color: #e2e8f0;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    padding: 12px;
+    font-family: Consolas, Monaco, monospace;
+    font-size: 12px;
+    max-height: 260px;
+    overflow: auto;
+    white-space: pre;
+    margin-top: 6px;
+  }
+
+  .toast-msg {
+    position: fixed;
+    right: 18px;
+    bottom: 18px;
+    z-index: 999;
+    background: linear-gradient(135deg, var(--c-sky), var(--c-indigo));
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 12px;
+    padding: 11px 16px;
+    font-size: 13px;
+    font-weight: 700;
+    box-shadow: 0 12px 26px rgba(15, 23, 42, 0.22);
+    display: none;
+  }
+
+  .hidden {
+    display: none !important;
+  }
+
+  @media print {
+    body {
+      background: #ffffff !important;
+      color: #000000 !important;
+    }
+    .no-print, .toast-msg {
+      display: none !important;
+    }
+    .glass-panel, .podium-box, .table-scroll {
+      background: #ffffff !important;
+      backdrop-filter: none !important;
+      color: #000000 !important;
+      box-shadow: none !important;
+      border: 1px solid #cbd5e1 !important;
+    }
+    th {
+      background: #f1f5f9 !important;
+      color: #000000 !important;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <!-- LOGIN -->
+  <section id="viewLogin" class="login-wrap">
+    <div class="login-box">
+      <div class="school-tag">SDN 190 CISARANTEN KIDUL</div>
+      <h1>Penilaian Lomba Penataan Kelas</h1>
+      <p class="desc">Sistem Penilaian Terpadu Panitia &amp; Dewan Juri</p>
+
+      <div class="form-group">
+        <label for="inputToken">Token Akses</label>
+        <div class="input-row">
+          <input
+            type="password"
+            id="inputToken"
+            class="token-field"
+            placeholder="Masukkan token akses"
+            autocomplete="off"
+            spellcheck="false"
+          >
+          <button
+            type="button"
+            id="btnToggleToken"
+            class="btn btn-eye"
+            onclick="window.appToggleEye()"
+          >
+            <span id="eyeLabel">Lihat</span>
+          </button>
+        </div>
+      </div>
+
+      <button
+        type="button"
+        id="btnLogin"
+        class="btn btn-enter"
+        onclick="window.appDoLogin()"
+      >Masuk ke Aplikasi</button>
+      <button type="button" id="btnCopyJudgeLogin" class="btn btn-share">Salin Link Juri</button>
+
+      <div id="loginAlert" class="alert-error"></div>
+      <div class="helper-note">Masukkan token yang telah diberikan panitia lalu klik Masuk ke Aplikasi.</div>
+    </div>
+  </section>
+
+  <!-- DASHBOARD -->
+  <main id="viewDashboard" class="hidden">
+    <header class="header-bar glass-panel">
+      <div>
+        <h1>Penilaian Lomba Penataan Kelas</h1>
+        <p>SDN 190 Cisaranten Kidul &bull; Rekap, Akumulasi 5 Hari &amp; Klasemen Real-Time</p>
+      </div>
+      <div class="header-badges">
+        <span id="badgeRole" class="pill pill-role">PERAN</span>
+        <span id="badgeLock" class="pill pill-open">TERBUKA</span>
+        <span id="badgeSync" class="pill">Lokal Aktif</span>
+        <button type="button" id="btnLogout" class="btn btn-glass no-print">Keluar</button>
+      </div>
+    </header>
+
+    <nav id="navTabs" class="tabs-row no-print"></nav>
+
+    <div id="dayBar" class="day-bar glass-panel no-print">
+      <div>
+        <strong style="font-size:13px;">Periode 5 Hari:</strong>
+        <span id="activeDayText" style="font-size:13px; color:#0f766e; font-weight:800; margin-left:6px;">Hari ke-1</span>
+      </div>
+      <div id="dayChips" class="day-list"></div>
+    </div>
+
+    <!-- JURI -->
+    <section id="secJudge" class="hidden">
+      <div class="kpi-grid">
+        <div class="kpi-card kpi-sky glass-panel">
+          <div class="kpi-title">Progres Hari Ini</div>
+          <div id="judgeKpiDayCount" class="kpi-val">0 / 16</div>
+          <div id="judgeKpiDayLabel" class="kpi-desc">Kelas Dinilai pada Hari ke-1</div>
+        </div>
+        <div class="kpi-card kpi-violet glass-panel">
+          <div class="kpi-title">Rata-Rata Akumulasi 5 Hari</div>
+          <div id="judgeKpiAccumAvg" class="kpi-val">0.00</div>
+          <div id="judgeKpiAccumSub" class="kpi-desc">Gabungan Seluruh Hari Dinilai</div>
+        </div>
+        <div class="kpi-card kpi-amber glass-panel">
+          <div class="kpi-title">Kelas Teratas (Akumulasi 5 Hari)</div>
+          <div id="judgeKpiTopVal" class="kpi-val">0.00</div>
+          <div id="judgeKpiTopCls" class="kpi-desc">Belum ada nilai terakumulasi</div>
+        </div>
+      </div>
+
+      <div class="card-panel glass-panel">
+        <div class="panel-head">
+          <span id="judgeHeading">Formulir Penilaian Juri</span>
+          <div class="btn-group">
+            <span id="judgeCounterBadge" class="badge-wait">0 / 16 Kelas Dinilai</span>
+            <button type="button" id="btnResetJudge" class="btn btn-red">Reset Nilai Hari Ini</button>
+          </div>
+        </div>
+        <p style="font-size:12.5px; color:#334155; margin-bottom:12px;">
+          Skala <strong>1 s.d. 4</strong> &bull; Bobot: Perabotan (30%), Administrasi (30%), Cahaya &amp; Udara (20%), Estetika (20%). Kolom <strong>Nilai Akhir (5 Hari)</strong> otomatis mengakumulasikan nilai Anda dari Hari 1 s.d. Hari 5.
+        </p>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:45px;">No</th>
+                <th style="width:155px;">Nama Kelas</th>
+                <th style="width:95px;">Perabotan (30%)</th>
+                <th style="width:95px;">Admin (30%)</th>
+                <th style="width:105px;">Cahaya &amp; Udara (20%)</th>
+                <th style="width:95px;">Estetika (20%)</th>
+                <th style="width:95px;">Nilai Hari Ini</th>
+                <th style="width:125px;">Nilai Akhir (5 Hari)</th>
+                <th style="width:110px;">Progres</th>
+                <th>Catatan Hari Ini</th>
+              </tr>
+            </thead>
+            <tbody id="judgeTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ADMIN OVERVIEW -->
+    <section id="secAdminOverview" class="hidden">
+      <div class="kpi-grid">
+        <div class="kpi-card kpi-sky glass-panel">
+          <div class="kpi-title">Total Peserta</div>
+          <div class="kpi-val">16 Kelas</div>
+          <div class="kpi-desc">Peserta Lomba Penataan Kelas</div>
+        </div>
+        <div class="kpi-card kpi-teal glass-panel">
+          <div class="kpi-title">Progres Penilaian (5 Hari)</div>
+          <div id="kpiProgress" class="kpi-val">0 / 240</div>
+          <div id="kpiProgressPct" class="kpi-desc">0.0% Total Entri 5 Hari Selesai</div>
+        </div>
+        <div class="kpi-card kpi-violet glass-panel">
+          <div class="kpi-title">Rata-Rata Sekolah (Akumulasi)</div>
+          <div id="kpiAvg" class="kpi-val">0.00</div>
+          <div class="kpi-desc">Skor Rata-Rata Akumulasi 5 Hari</div>
+        </div>
+        <div class="kpi-card kpi-amber glass-panel">
+          <div class="kpi-title">Nilai Tertinggi (Akumulasi)</div>
+          <div id="kpiTopScore" class="kpi-val">0.00</div>
+          <div id="kpiTopClass" class="kpi-desc">Belum ada nilai masuk</div>
+        </div>
+      </div>
+
+      <div class="card-panel glass-panel">
+        <div class="panel-head">
+          <span>Podium 3 Besar Akumulasi 5 Hari</span>
+          <span id="podiumDayLabel" style="font-size:12.5px; color:#b45309;">Akumulasi Hari 1 s.d. 5</span>
+        </div>
+        <div id="podiumGrid" class="podium-wrap"></div>
+      </div>
+
+      <div class="card-panel glass-panel no-print">
+        <div class="panel-head">Kontrol &amp; Ekspor Data</div>
+        <div class="btn-group">
+          <button type="button" id="btnRefreshNow" class="btn btn-blue">Muat Ulang Nilai</button>
+          <button type="button" id="btnToggleLock" class="btn btn-amber">Kunci Penilaian</button>
+          <button type="button" id="btnPrint" class="btn btn-blue">Cetak Laporan</button>
+          <button type="button" id="btnCsv" class="btn btn-teal">Unduh CSV / Excel (5 Hari)</button>
+          <button type="button" id="btnJsonOut" class="btn btn-indigo">Ekspor JSON</button>
+          <label for="inputJsonIn" class="btn btn-glass" style="margin:0;">Impor JSON</label>
+          <input type="file" id="inputJsonIn" accept=".json,application/json" class="hidden">
+          <button type="button" id="btnCopyJudgeAdmin" class="btn btn-teal">Salin Link Juri</button>
+        </div>
+      </div>
+
+      <div class="card-panel glass-panel">
+        <div class="panel-head">
+          <span>Rekap Akumulasi 5 Hari (16 Kelas)</span>
+          <span id="rekapSubLabel" style="font-size:12px; color:#64748b;">Nilai Juri = Nilai Akhir Akumulasi 5 Hari &bull; Nilai Akhir = Rata-rata 3 Juri</span>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:45px;">No</th>
+                <th style="width:165px;">Nama Kelas</th>
+                <th>Juri 1 (Maulana)<br><span style="font-size:11px;font-weight:600;color:#475569;">Akumulasi 5 Hari</span></th>
+                <th>Juri 2 (Rika)<br><span style="font-size:11px;font-weight:600;color:#475569;">Akumulasi 5 Hari</span></th>
+                <th>Juri 3 (Agus Saepudin)<br><span style="font-size:11px;font-weight:600;color:#475569;">Akumulasi 5 Hari</span></th>
+                <th style="width:115px;">Nilai Akhir<br><span style="font-size:11px;font-weight:600;color:#475569;">(Akumulasi)</span></th>
+                <th id="thNoteDay">Catatan Juri (5 Hari)</th>
+              </tr>
+            </thead>
+            <tbody id="rekapTbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card-panel glass-panel">
+        <div class="panel-head">
+          <span>Klasemen Akumulasi 5 Hari (16 Kelas)</span>
+          <span style="font-size:12px; color:#64748b;">Peringkat #1 ke Bawah Berdasarkan Akumulasi 5 Hari</span>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:80px;">Peringkat</th>
+                <th style="width:180px;">Nama Kelas</th>
+                <th style="width:120px;">Juri 1 (5 Hari)</th>
+                <th style="width:120px;">Juri 2 (5 Hari)</th>
+                <th style="width:120px;">Juri 3 (5 Hari)</th>
+                <th style="width:120px;">Nilai Akhir</th>
+                <th style="width:185px;">Predikat</th>
+              </tr>
+            </thead>
+            <tbody id="standingsTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ADMIN SETTINGS -->
+    <section id="secAdminSettings" class="hidden no-print">
+      <div class="card-panel glass-panel">
+        <div class="panel-head">
+          <span>Pengaturan 16 Kelas</span>
+          <button type="button" id="btnSaveClasses" class="btn btn-teal">Simpan Kelas</button>
+        </div>
+        <div id="classInputsGrid" class="class-grid"></div>
+      </div>
+
+      <div class="card-panel glass-panel">
+        <div class="panel-head">
+          <span>Pengaturan Token</span>
+          <div class="btn-group">
+            <button type="button" id="btnResetTokens" class="btn btn-amber">Reset Bawaan</button>
+            <button type="button" id="btnSaveTokens" class="btn btn-teal">Simpan Token</button>
+          </div>
+        </div>
+        <div class="settings-grid">
+          <div class="form-group">
+            <label for="tokAdmin">Token Panitia</label>
+            <input type="text" id="tokAdmin" class="txt-input" style="text-transform:uppercase;">
+          </div>
+          <div class="form-group">
+            <label for="tokJ1">Token Juri 1 (Maulana)</label>
+            <input type="text" id="tokJ1" class="txt-input" style="text-transform:uppercase;">
+          </div>
+          <div class="form-group">
+            <label for="tokJ2">Token Juri 2 (Rika)</label>
+            <input type="text" id="tokJ2" class="txt-input" style="text-transform:uppercase;">
+          </div>
+          <div class="form-group">
+            <label for="tokJ3">Token Juri 3 (Agus Saepudin)</label>
+            <input type="text" id="tokJ3" class="txt-input" style="text-transform:uppercase;">
+          </div>
+        </div>
+      </div>
+
+      <div class="card-panel glass-panel">
+        <div class="panel-head">
+          <span>Sinkronisasi Google Apps Script</span>
+          <div class="btn-group">
+            <button type="button" id="btnSaveGas" class="btn btn-teal">Simpan URL GAS</button>
+            <button type="button" id="btnCopyGas" class="btn btn-blue">Salin Code.gs</button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="gasUrlInput">URL Web App Google Apps Script</label>
+          <input type="url" id="gasUrlInput" class="txt-input" placeholder="https://script.google.com/macros/s/.../exec">
+        </div>
+        <div class="form-group">
+          <label>Kode Code.gs</label>
+          <div id="gasCodePre" class="code-preview"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div id="toastBox" class="toast-msg"></div>
+
+<script>
+(function() {
+  var STORE_KEY = "LOMBA_KELAS_SDN190_V14";
+  var SESS_KEY = "LOMBA_KELAS_SDN190_SESS_V14";
+  var BC_KEY = "LOMBA_KELAS_SDN190_BC_V14";
+
+  var DEF_CLASSES = [
+    "1A dan 2A", "1B dan 2B", "1C dan 2C", "1D dan 2F",
+    "1E dan 2E", "2D", "3A dan 4A", "3B dan 4B",
+    "3C dan 4C", "3D dan 4D", "3E dan 4E", "5A dan 6A",
+    "5B dan 6B", "5C dan 6C", "5D dan 6D", "5E dan 6E"
+  ];
+
+  var DEF_TOKENS = {
+    admin: "PANITIA-190",
+    j1: "DJAELANI-190",
+    j2: "RIKAA-190",
+    j3: "AGUSSAE-190"
+  };
+
+  var JURI_LIST = [
+    { key: "j1", name: "Juri 1 (Maulana)" },
+    { key: "j2", name: "Juri 2 (Rika)" },
+    { key: "j3", name: "Juri 3 (Agus Saepudin)" }
+  ];
+
+  function emptyScore() {
+    return { a: "", b: "", c: "", d: "", note: "", updatedAt: 0 };
+  }
+
+  function freshState() {
+    var scores = {};
+    for (var d = 1; d <= 5; d++) {
+      scores[d] = {};
+      for (var c = 0; c < 16; c++) {
+        scores[d][c] = { j1: emptyScore(), j2: emptyScore(), j3: emptyScore() };
+      }
+    }
+    return {
+      classes: DEF_CLASSES.slice(),
+      tokens: {
+        admin: DEF_TOKENS.admin,
+        j1: DEF_TOKENS.j1,
+        j2: DEF_TOKENS.j2,
+        j3: DEF_TOKENS.j3
+      },
+      locked: false,
+      activeDay: 1,
+      gasUrl: "",
+      scores: scores,
+      updatedAt: Date.now()
+    };
+  }
+
+  function cleanNum(v) {
+    if (v === "" || v === null || v === undefined) return "";
+    var n = parseFloat(v);
+    if (isNaN(n)) return "";
+    if (n < 1) return 1;
+    if (n > 4) return 4;
+    return Math.round(n * 100) / 100;
+  }
+
+  function sanitizeState(raw) {
+    var st = freshState();
+    if (!raw || typeof raw !== "object") return st;
+    if (Array.isArray(raw.classes) && raw.classes.length === 16) {
+      st.classes = raw.classes.map(function(x, i) {
+        var t = String(x || "").trim();
+        return t || DEF_CLASSES[i];
+      });
+    }
+    if (raw.tokens && typeof raw.tokens === "object") {
+      ["admin", "j1", "j2", "j3"].forEach(function(k) {
+        var t = String(raw.tokens[k] || "").trim().toUpperCase();
+        if (t) st.tokens[k] = t;
+      });
+    }
+    st.locked = Boolean(raw.locked);
+    var dayInt = parseInt(raw.activeDay, 10);
+    st.activeDay = (dayInt >= 1 && dayInt <= 5) ? dayInt : 1;
+    st.gasUrl = String(raw.gasUrl || "").trim();
+
+    if (raw.scores && typeof raw.scores === "object") {
+      for (var d = 1; d <= 5; d++) {
+        var dObj = raw.scores[d] || raw.scores[String(d)] || {};
+        for (var c = 0; c < 16; c++) {
+          var cObj = dObj[c] || dObj[String(c)] || {};
+          ["j1", "j2", "j3"].forEach(function(jk) {
+            var e = cObj[jk] || {};
+            var hasAnyVal = !(e.a === "" || e.a === undefined || e.a === null) ||
+              !(e.b === "" || e.b === undefined || e.b === null) ||
+              !(e.c === "" || e.c === undefined || e.c === null) ||
+              !(e.d === "" || e.d === undefined || e.d === null) ||
+              Boolean(String(e.note || "").trim());
+            st.scores[d][c][jk] = {
+              a: (e.a === "" || e.a === undefined || e.a === null) ? "" : cleanNum(e.a),
+              b: (e.b === "" || e.b === undefined || e.b === null) ? "" : cleanNum(e.b),
+              c: (e.c === "" || e.c === undefined || e.c === null) ? "" : cleanNum(e.c),
+              d: (e.d === "" || e.d === undefined || e.d === null) ? "" : cleanNum(e.d),
+              note: String(e.note || ""),
+              updatedAt: Number(e.updatedAt || (hasAnyVal ? (raw.updatedAt || Date.now()) : 0))
+            };
+          });
+        }
+      }
+    }
+    st.updatedAt = raw.updatedAt || Date.now();
+    return st;
+  }
+
+  function calcEntryTotal(e) {
+    if (!e) return null;
+    if (e.a === "" || e.b === "" || e.c === "" || e.d === "") return null;
+    var a = parseFloat(e.a), b = parseFloat(e.b), c = parseFloat(e.c), d = parseFloat(e.d);
+    if (isNaN(a) || isNaN(b) || isNaN(c) || isNaN(d)) return null;
+    var res = (((a * 0.30) + (b * 0.30) + (c * 0.20) + (d * 0.20)) / 4) * 100;
+    return Math.round(res * 100) / 100;
+  }
+
+  function calcJudge5DayAccum(classIdx, jKey) {
+    var vals = [];
+    for (var d = 1; d <= 5; d++) {
+      var item = (state.scores[d] && state.scores[d][classIdx]) ? state.scores[d][classIdx][jKey] : null;
+      var t = calcEntryTotal(item);
+      if (t !== null) vals.push(t);
+    }
+    if (!vals.length) return { avg: null, daysCount: 0 };
+    var sum = vals.reduce(function(acc, v) { return acc + v; }, 0);
+    return {
+      avg: Math.round((sum / vals.length) * 100) / 100,
+      daysCount: vals.length
+    };
+  }
+
+  function getPredikatText(val) {
+    if (val === null || val === undefined || isNaN(val)) return "Belum Dinilai";
+    if (val >= 90) return "Sangat Istimewa (A+)";
+    if (val >= 80) return "Istimewa (A)";
+    if (val >= 70) return "Baik Sekali (B+)";
+    if (val >= 60) return "Baik (B)";
+    return "Perlu Peningkatan (C)";
+  }
+
+  var memRole = null;
+  function getSavedRole() {
+    try {
+      var r = window.sessionStorage.getItem(SESS_KEY);
+      if (r === "admin" || r === "j1" || r === "j2" || r === "j3") return r;
+    } catch (err) {}
+    return memRole;
+  }
+
+  function setSavedRole(r) {
+    memRole = r;
+    try {
+      if (r) window.sessionStorage.setItem(SESS_KEY, r);
+      else window.sessionStorage.removeItem(SESS_KEY);
+    } catch (err) {}
+  }
+
+  function writeLocal(st) {
+    try {
+      window.localStorage.setItem(STORE_KEY, JSON.stringify(st));
+    } catch (err) {}
+  }
+
+  function readInitialState() {
+    var parsed = null;
+    try {
+      var txt = window.localStorage.getItem(STORE_KEY);
+      if (txt) parsed = JSON.parse(txt);
+    } catch (err) {}
+    var st = sanitizeState(parsed);
+    try {
+      var q = new URLSearchParams(window.location.search);
+      var g = q.get("gas");
+      if (g && g.trim()) {
+        st.gasUrl = g.trim();
+        writeLocal(st);
+      }
+    } catch (err) {}
+    return st;
+  }
+
+  var state = readInitialState();
+  var role = getSavedRole();
+  var adminTab = "overview";
+  var bc = null;
+
+  if (typeof window.BroadcastChannel !== "undefined") {
+    try {
+      bc = new window.BroadcastChannel(BC_KEY);
+      bc.onmessage = function(ev) {
+        if (ev && ev.data && ev.data.type === "SYNC" && ev.data.state) {
+          applyRemoteState(ev.data.state, "Sinkron Tab");
+        }
+      };
+    } catch (err) {}
+  }
+
+  window.addEventListener("storage", function(ev) {
+    if (ev.key === STORE_KEY && ev.newValue) {
+      try {
+        applyRemoteState(JSON.parse(ev.newValue), "Sinkron Lokal");
+      } catch (err) {}
+    }
+  });
+
+  var isFetchingGas = false;
+  var gasPollTimer = null;
+  var gasPushTimer = null;
+  var isPushingGas = false;
+  var lastLocalEditAt = 0;
+
+  function mergeStates(localSt, remoteRaw) {
+    var rem = sanitizeState(remoteRaw);
+    var merged = sanitizeState(localSt);
+    var changed = false;
+
+    for (var d = 1; d <= 5; d++) {
+      for (var c = 0; c < 16; c++) {
+        ["j1", "j2", "j3"].forEach(function(jk) {
+          var lEnt = merged.scores[d][c][jk];
+          var rEnt = rem.scores[d][c][jk];
+          var lTs = Number(lEnt.updatedAt || 0);
+          var rTs = Number(rEnt.updatedAt || 0);
+          var rHasData = rEnt.a !== "" || rEnt.b !== "" || rEnt.c !== "" || rEnt.d !== "" || Boolean(String(rEnt.note || "").trim());
+          var lHasData = lEnt.a !== "" || lEnt.b !== "" || lEnt.c !== "" || lEnt.d !== "" || Boolean(String(lEnt.note || "").trim());
+
+          if (rTs > lTs || (!lHasData && rHasData)) {
+            if (
+              lEnt.a !== rEnt.a ||
+              lEnt.b !== rEnt.b ||
+              lEnt.c !== rEnt.c ||
+              lEnt.d !== rEnt.d ||
+              lEnt.note !== rEnt.note
+            ) {
+              changed = true;
+            }
+            merged.scores[d][c][jk] = {
+              a: rEnt.a,
+              b: rEnt.b,
+              c: rEnt.c,
+              d: rEnt.d,
+              note: rEnt.note,
+              updatedAt: rTs || Date.now()
+            };
+          }
+        });
+      }
+    }
+
+    var remTs = Number(rem.updatedAt || 0);
+    var locTs = Number(merged.updatedAt || 0);
+    if (remTs > locTs) {
+      if (JSON.stringify(merged.classes) !== JSON.stringify(rem.classes)) {
+        merged.classes = rem.classes.slice();
+        changed = true;
+      }
+      if (merged.locked !== rem.locked) {
+        merged.locked = rem.locked;
+        changed = true;
+      }
+      merged.updatedAt = remTs;
+    }
+    if (!merged.gasUrl && rem.gasUrl) {
+      merged.gasUrl = rem.gasUrl;
+    }
+
+    return { state: merged, changed: changed };
+  }
+
+  function isUserTypingInInput() {
+    var ae = document.activeElement;
+    if (!ae) return false;
+    var tag = (ae.tagName || "").toUpperCase();
+    return tag === "INPUT" || tag === "TEXTAREA";
+  }
+
+  function applyRemoteState(remotePayload, label) {
+    if (!remotePayload || typeof remotePayload !== "object") return false;
+    var res = mergeStates(state, remotePayload);
+    if (res.changed) {
+      state = res.state;
+      writeLocal(state);
+      if (!isUserTypingInInput()) {
+        draw();
+      } else {
+        drawBadges();
+      }
+      if (label) setSyncText(label);
+      return true;
+    }
+    return false;
+  }
+
+  function flushGasNow() {
+    if (gasPushTimer) {
+      clearTimeout(gasPushTimer);
+      gasPushTimer = null;
+    }
+    if (!state.gasUrl || typeof window.fetch !== "function") return;
+    isPushingGas = true;
+    setSyncText("Mengirim ke GAS...");
+    var snap = JSON.stringify({ action: "syncState", payload: state });
+    window.fetch(state.gasUrl, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: snap
+    }).then(function() {
+      setSyncText("Tersinkronisasi GAS");
+    }).catch(function() {
+      setSyncText("Lokal Aktif");
+    }).finally(function() {
+      isPushingGas = false;
+    });
+  }
+
+  function scheduleGasPush(delayMs) {
+    if (!state.gasUrl) return;
+    if (gasPushTimer) clearTimeout(gasPushTimer);
+    gasPushTimer = setTimeout(function() {
+      flushGasNow();
+    }, delayMs || 650);
+  }
+
+  function saveState(sendGas, immediateGas) {
+    state.updatedAt = Date.now();
+    lastLocalEditAt = state.updatedAt;
+    writeLocal(state);
+    if (bc) {
+      try { bc.postMessage({ type: "SYNC", state: state }); } catch (err) {}
+    }
+    if (sendGas && state.gasUrl) {
+      if (immediateGas) flushGasNow();
+      else scheduleGasPush(650);
+    } else if (!state.gasUrl) {
+      setSyncText("Lokal Aktif");
+    }
+  }
+
+  function fetchGasLatest(showToastOnUpdate) {
+    if (!state.gasUrl || typeof window.fetch !== "function" || isFetchingGas || isPushingGas) return;
+    if (Date.now() - lastLocalEditAt < 1000) return;
+    isFetchingGas = true;
+    var sep = state.gasUrl.indexOf("?") === -1 ? "?" : "&";
+    window.fetch(state.gasUrl + sep + "action=getState&t=" + Date.now(), { cache: "no-store" })
+      .then(function(res) { return res.json(); })
+      .then(function(data) {
+        var payload = data && (data.payload || data);
+        var updated = applyRemoteState(payload, "Tersinkronisasi GAS");
+        if (updated && showToastOnUpdate) {
+          notify("Nilai terbaru dari GAS berhasil dimuat.");
+        } else if (!updated) {
+          setSyncText("GAS Terhubung");
+        }
+      })
+      .catch(function() {
+        setSyncText("GAS Perlu Cek URL");
+      })
+      .finally(function() {
+        isFetchingGas = false;
+      });
+  }
+
+  function startGasPolling() {
+    if (gasPollTimer) {
+      clearInterval(gasPollTimer);
+      gasPollTimer = null;
+    }
+    if (!state.gasUrl) return;
+    fetchGasLatest(false);
+    gasPollTimer = setInterval(function() {
+      if (role) fetchGasLatest(false);
+    }, 3000);
+  }
+
+  function setSyncText(txt) {
+    var el = document.getElementById("badgeSync");
+    if (el) el.textContent = txt;
+  }
+
+  var toastTimer = null;
+  function notify(msg) {
+    var el = document.getElementById("toastBox");
+    if (!el) return;
+    el.textContent = msg;
+    el.style.display = "block";
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function() {
+      el.style.display = "none";
+    }, 2600);
+  }
+
+  function getJudgeUrl() {
+    var base = window.location.origin + window.location.pathname;
+    if (!base || base === "null" || base.indexOf("file://") === 0) {
+      base = window.location.href.split("?")[0];
+    }
+    return state.gasUrl ? (base + "?gas=" + encodeURIComponent(state.gasUrl)) : base;
+  }
+
+  function copyToClip(text, okMsg) {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+      navigator.clipboard.writeText(text).then(function() {
+        notify(okMsg);
+      }).catch(function() {
+        legacyCopy(text, okMsg);
+      });
+    } else {
+      legacyCopy(text, okMsg);
+    }
+  }
+
+  function legacyCopy(text, okMsg) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    try {
+      document.execCommand("copy");
+      notify(okMsg);
+    } catch (err) {
+      notify("Gagal menyalin");
+    }
+    document.body.removeChild(ta);
+  }
+
+  window.appToggleEye = function() {
+    var inp = document.getElementById("inputToken");
+    var lbl = document.getElementById("eyeLabel");
+    if (!inp) return;
+    var makeVisible = inp.type === "password";
+    try {
+      inp.type = makeVisible ? "text" : "password";
+    } catch (err) {
+      inp.setAttribute("type", makeVisible ? "text" : "password");
+    }
+    if (lbl) lbl.textContent = makeVisible ? "Sembunyi" : "Lihat";
+  };
+
+  window.appDoLogin = function() {
+    var inp = document.getElementById("inputToken");
+    var alertBox = document.getElementById("loginAlert");
+    if (!inp) return;
+    var rawTok = String(inp.value || "").trim().toUpperCase();
+    if (alertBox) alertBox.style.display = "none";
+
+    if (!rawTok) {
+      if (alertBox) {
+        alertBox.textContent = "Masukkan token akses terlebih dahulu.";
+        alertBox.style.display = "block";
+      }
+      return;
+    }
+
+    var found = null;
+    if (rawTok === state.tokens.admin) found = "admin";
+    else if (rawTok === state.tokens.j1) found = "j1";
+    else if (rawTok === state.tokens.j2) found = "j2";
+    else if (rawTok === state.tokens.j3) found = "j3";
+
+    if (!found) {
+      if (alertBox) {
+        alertBox.textContent = "Token tidak dikenali. Periksa kembali token Anda.";
+        alertBox.style.display = "block";
+      }
+      return;
+    }
+
+    role = found;
+    setSavedRole(role);
+    inp.value = "";
+    try { inp.type = "password"; } catch (err) {}
+    var lbl = document.getElementById("eyeLabel");
+    if (lbl) lbl.textContent = "Lihat";
+    draw();
+    if (state.gasUrl) startGasPolling();
+    notify("Berhasil masuk.");
+  };
+
+  var tokenInput = document.getElementById("inputToken");
+  if (tokenInput) {
+    tokenInput.addEventListener("keydown", function(ev) {
+      if (ev.key === "Enter") {
+        ev.preventDefault();
+        window.appDoLogin();
+      }
+    });
+  }
+
+  document.getElementById("btnCopyJudgeLogin").addEventListener("click", function() {
+    copyToClip(getJudgeUrl(), "Link Juri berhasil disalin.");
+  });
+
+  document.getElementById("btnCopyJudgeAdmin").addEventListener("click", function() {
+    copyToClip(getJudgeUrl(), "Link Juri berhasil disalin.");
+  });
+
+  document.getElementById("btnLogout").addEventListener("click", function() {
+    role = null;
+    setSavedRole(null);
+    draw();
+  });
+
+  function draw() {
+    var vLogin = document.getElementById("viewLogin");
+    var vDash = document.getElementById("viewDashboard");
+
+    if (!role) {
+      vLogin.classList.remove("hidden");
+      vDash.classList.add("hidden");
+      return;
+    }
+
+    vLogin.classList.add("hidden");
+    vDash.classList.remove("hidden");
+
+    drawBadges();
+    drawDays();
+    drawTabs();
+
+    if (role === "admin") {
+      document.getElementById("secJudge").classList.add("hidden");
+      if (adminTab === "overview") {
+        document.getElementById("secAdminOverview").classList.remove("hidden");
+        document.getElementById("secAdminSettings").classList.add("hidden");
+        drawAdminOverview();
+      } else {
+        document.getElementById("secAdminOverview").classList.add("hidden");
+        document.getElementById("secAdminSettings").classList.remove("hidden");
+        drawAdminSettings();
+      }
+    } else {
+      document.getElementById("secAdminOverview").classList.add("hidden");
+      document.getElementById("secAdminSettings").classList.add("hidden");
+      document.getElementById("secJudge").classList.remove("hidden");
+      drawJudge(role);
+    }
+  }
+
+  function drawBadges() {
+    var names = {
+      admin: "Panitia / Admin",
+      j1: "Juri 1 (Maulana)",
+      j2: "Juri 2 (Rika)",
+      j3: "Juri 3 (Agus Saepudin)"
+    };
+    document.getElementById("badgeRole").textContent = names[role] || role;
+
+    var lockEl = document.getElementById("badgeLock");
+    if (state.locked) {
+      lockEl.textContent = "DIKUNCI";
+      lockEl.className = "pill pill-locked";
+    } else {
+      lockEl.textContent = "TERBUKA";
+      lockEl.className = "pill pill-open";
+    }
+
+    setSyncText(state.gasUrl ? "GAS Terhubung" : "Lokal Aktif");
+  }
+
+  function drawDays() {
+    var dayBar = document.getElementById("dayBar");
+    if (role === "admin") {
+      if (dayBar) dayBar.classList.add("hidden");
+      return;
+    }
+    if (dayBar) dayBar.classList.remove("hidden");
+    document.getElementById("activeDayText").textContent = "Hari ke-" + state.activeDay + " dari 5";
+    var wrap = document.getElementById("dayChips");
+    wrap.innerHTML = "";
+    for (var d = 1; d <= 5; d++) {
+      (function(dayNum) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "day-chip" + (state.activeDay === dayNum ? " active" : "");
+        b.textContent = "Hari " + dayNum;
+        b.addEventListener("click", function() {
+          state.activeDay = dayNum;
+          saveState(false);
+          draw();
+        });
+        wrap.appendChild(b);
+      })(d);
+    }
+  }
+
+  function drawTabs() {
+    var nav = document.getElementById("navTabs");
+    nav.innerHTML = "";
+    if (role === "admin") {
+      var b1 = document.createElement("button");
+      b1.type = "button";
+      b1.className = "tab-item" + (adminTab === "overview" ? " active" : "");
+      b1.textContent = "Rekap & Klasemen (Akumulasi 5 Hari)";
+      b1.addEventListener("click", function() {
+        adminTab = "overview";
+        draw();
+      });
+
+      var b2 = document.createElement("button");
+      b2.type = "button";
+      b2.className = "tab-item" + (adminTab === "settings" ? " active" : "");
+      b2.textContent = "Pengaturan Kelas, Token & GAS";
+      b2.addEventListener("click", function() {
+        adminTab = "settings";
+        draw();
+      });
+
+      nav.appendChild(b1);
+      nav.appendChild(b2);
+    } else {
+      var bj = document.createElement("button");
+      bj.type = "button";
+      bj.className = "tab-item active";
+      bj.textContent = "Penilaian Hari ke-" + state.activeDay + " & Akumulasi 5 Hari";
+      nav.appendChild(bj);
+    }
+  }
+
+  function updateJudgeSummary(jKey, dayDoneCount) {
+    document.getElementById("judgeKpiDayCount").textContent = dayDoneCount + " / 16";
+    document.getElementById("judgeKpiDayLabel").textContent = "Kelas Dinilai pada Hari ke-" + state.activeDay;
+
+    var accumList = [];
+    var topItem = null;
+    for (var i = 0; i < 16; i++) {
+      var acc = calcJudge5DayAccum(i, jKey);
+      if (acc.avg !== null) {
+        accumList.push(acc.avg);
+        if (!topItem || acc.avg > topItem.avg) {
+          topItem = { name: state.classes[i], avg: acc.avg, days: acc.daysCount };
+        }
+      }
+    }
+
+    var accumAvgVal = 0;
+    if (accumList.length > 0) {
+      var s = accumList.reduce(function(a, b) { return a + b; }, 0);
+      accumAvgVal = Math.round((s / accumList.length) * 100) / 100;
+    }
+
+    document.getElementById("judgeKpiAccumAvg").textContent = accumAvgVal.toFixed(2);
+    document.getElementById("judgeKpiAccumSub").textContent = accumList.length + " / 16 Kelas Memiliki Akumulasi";
+    document.getElementById("judgeKpiTopVal").textContent = topItem ? topItem.avg.toFixed(2) : "0.00";
+    document.getElementById("judgeKpiTopCls").textContent = topItem
+      ? (topItem.name + " (" + topItem.days + "/5 Hari)")
+      : "Belum ada nilai terakumulasi";
+
+    var badge = document.getElementById("judgeCounterBadge");
+    badge.textContent = dayDoneCount + " / 16 Kelas Dinilai";
+    badge.className = dayDoneCount === 16 ? "badge-ok" : "badge-wait";
+  }
+
+  function formatAccumCell(acc) {
+    if (!acc || acc.avg === null) return "-";
+    return acc.avg.toFixed(2) + " (" + acc.daysCount + "/5 hr)";
+  }
+
+  function drawJudge(jKey) {
+    var meta = JURI_LIST.find(function(x) { return x.key === jKey; });
+    document.getElementById("judgeHeading").textContent =
+      "Formulir " + (meta ? meta.name : "Juri") + " - Hari ke-" + state.activeDay;
+    document.getElementById("btnResetJudge").disabled = state.locked;
+
+    var tbody = document.getElementById("judgeTbody");
+    tbody.innerHTML = "";
+    var doneCount = 0;
+
+    for (var i = 0; i < 16; i++) {
+      (function(idx) {
+        var entry = state.scores[state.activeDay][idx][jKey];
+        var tot = calcEntryTotal(entry);
+        var complete = tot !== null;
+        if (complete) doneCount++;
+
+        var acc = calcJudge5DayAccum(idx, jKey);
+        var tr = document.createElement("tr");
+
+        var tdNo = document.createElement("td");
+        tdNo.textContent = String(idx + 1);
+        tdNo.style.fontWeight = "700";
+
+        var tdCls = document.createElement("td");
+        tdCls.textContent = state.classes[idx];
+        tdCls.style.fontWeight = "700";
+
+        function buildNumTd(prop) {
+          var td = document.createElement("td");
+          var inp = document.createElement("input");
+          inp.type = "number";
+          inp.min = "1";
+          inp.max = "4";
+          inp.step = "0.1";
+          inp.className = "num-input";
+          inp.value = entry[prop] === "" ? "" : String(entry[prop]);
+          inp.disabled = state.locked;
+
+          inp.addEventListener("input", function() {
+            entry[prop] = this.value;
+            entry.updatedAt = Date.now();
+            saveState(true, false);
+            var tot = calcEntryTotal(entry);
+            var complete = tot !== null;
+            if (tr.children[6]) {
+              tr.children[6].textContent = complete ? tot.toFixed(2) : "-";
+              tr.children[6].style.color = complete ? "#0f766e" : "#64748b";
+            }
+            var sp = tr.children[8] ? tr.children[8].querySelector("span") : null;
+            if (sp) {
+              sp.textContent = complete ? "Sudah Dinilai" : "Belum Lengkap";
+              sp.className = complete ? "badge-ok" : "badge-wait";
+            }
+          });
+
+          inp.addEventListener("change", function() {
+            if (this.value !== "") {
+              var cVal = cleanNum(this.value);
+              entry[prop] = cVal;
+              this.value = cVal === "" ? "" : String(cVal);
+            } else {
+              entry[prop] = "";
+            }
+            entry.updatedAt = Date.now();
+            saveState(true, false);
+            refreshJudgeRow(idx, jKey, tr);
+          });
+
+          inp.addEventListener("blur", function() {
+            if (this.value !== "") {
+              var cVal = cleanNum(this.value);
+              entry[prop] = cVal;
+              this.value = cVal === "" ? "" : String(cVal);
+            } else {
+              entry[prop] = "";
+            }
+            entry.updatedAt = Date.now();
+            saveState(true, true);
+            refreshJudgeRow(idx, jKey, tr);
+          });
+
+          td.appendChild(inp);
+          return td;
+        }
+
+        var tdA = buildNumTd("a");
+        var tdB = buildNumTd("b");
+        var tdC = buildNumTd("c");
+        var tdD = buildNumTd("d");
+
+        var tdTot = document.createElement("td");
+        tdTot.style.fontWeight = "800";
+        tdTot.style.color = complete ? "#0f766e" : "#64748b";
+        tdTot.textContent = complete ? tot.toFixed(2) : "-";
+
+        var tdAccum = document.createElement("td");
+        var spAcc = document.createElement("span");
+        spAcc.className = "badge-accum";
+        spAcc.textContent = formatAccumCell(acc);
+        tdAccum.appendChild(spAcc);
+
+        var tdSt = document.createElement("td");
+        var sp = document.createElement("span");
+        sp.className = complete ? "badge-ok" : "badge-wait";
+        sp.textContent = complete ? "Sudah Dinilai" : "Belum Lengkap";
+        tdSt.appendChild(sp);
+
+        var tdNote = document.createElement("td");
+        var nInp = document.createElement("input");
+        nInp.type = "text";
+        nInp.className = "txt-input";
+        nInp.placeholder = "Catatan...";
+        nInp.value = entry.note || "";
+        nInp.disabled = state.locked;
+        nInp.addEventListener("input", function() {
+          entry.note = this.value;
+          entry.updatedAt = Date.now();
+          saveState(true, false);
+        });
+        nInp.addEventListener("blur", function() {
+          entry.note = this.value;
+          entry.updatedAt = Date.now();
+          saveState(true, true);
+        });
+        tdNote.appendChild(nInp);
+
+        tr.appendChild(tdNo);
+        tr.appendChild(tdCls);
+        tr.appendChild(tdA);
+        tr.appendChild(tdB);
+        tr.appendChild(tdC);
+        tr.appendChild(tdD);
+        tr.appendChild(tdTot);
+        tr.appendChild(tdAccum);
+        tr.appendChild(tdSt);
+        tr.appendChild(tdNote);
+        tbody.appendChild(tr);
+      })(i);
+    }
+
+    updateJudgeSummary(jKey, doneCount);
+  }
+
+  function refreshJudgeRow(idx, jKey, tr) {
+    var entry = state.scores[state.activeDay][idx][jKey];
+    var tot = calcEntryTotal(entry);
+    var complete = tot !== null;
+    if (tr.children[6]) {
+      tr.children[6].textContent = complete ? tot.toFixed(2) : "-";
+      tr.children[6].style.color = complete ? "#0f766e" : "#64748b";
+    }
+    var acc = calcJudge5DayAccum(idx, jKey);
+    var spAcc = tr.children[7] ? tr.children[7].querySelector("span") : null;
+    if (spAcc) {
+      spAcc.textContent = formatAccumCell(acc);
+    }
+    var sp = tr.children[8] ? tr.children[8].querySelector("span") : null;
+    if (sp) {
+      sp.textContent = complete ? "Sudah Dinilai" : "Belum Lengkap";
+      sp.className = complete ? "badge-ok" : "badge-wait";
+    }
+    var done = 0;
+    for (var k = 0; k < 16; k++) {
+      if (calcEntryTotal(state.scores[state.activeDay][k][jKey]) !== null) done++;
+    }
+    updateJudgeSummary(jKey, done);
+  }
+
+  document.getElementById("btnResetJudge").addEventListener("click", function() {
+    if (state.locked || !role || role === "admin") return;
+    if (!window.confirm("Reset semua nilai Anda pada Hari ke-" + state.activeDay + "?")) return;
+    for (var i = 0; i < 16; i++) {
+      var cleared = emptyScore();
+      cleared.updatedAt = Date.now();
+      state.scores[state.activeDay][i][role] = cleared;
+    }
+    saveState(true, true);
+    drawJudge(role);
+    notify("Nilai hari ini direset.");
+  });
+
+  function compute5DayStats() {
+    var rows = [];
+    var filled = 0;
+
+    for (var c = 0; c < 16; c++) {
+      var acc1 = calcJudge5DayAccum(c, "j1");
+      var acc2 = calcJudge5DayAccum(c, "j2");
+      var acc3 = calcJudge5DayAccum(c, "j3");
+
+      filled += acc1.daysCount + acc2.daysCount + acc3.daysCount;
+
+      var list = [];
+      if (acc1.avg !== null) list.push(acc1.avg);
+      if (acc2.avg !== null) list.push(acc2.avg);
+      if (acc3.avg !== null) list.push(acc3.avg);
+
+      var finalVal = null;
+      if (list.length > 0) {
+        var sum = list.reduce(function(a, b) { return a + b; }, 0);
+        finalVal = Math.round((sum / list.length) * 100) / 100;
+      }
+
+      var notes = [];
+      for (var d = 1; d <= 5; d++) {
+        var dItem = (state.scores[d] && state.scores[d][c]) ? state.scores[d][c] : {};
+        var dayNotes = [];
+        if (dItem.j1 && dItem.j1.note && dItem.j1.note.trim()) dayNotes.push("J1: " + dItem.j1.note.trim());
+        if (dItem.j2 && dItem.j2.note && dItem.j2.note.trim()) dayNotes.push("J2: " + dItem.j2.note.trim());
+        if (dItem.j3 && dItem.j3.note && dItem.j3.note.trim()) dayNotes.push("J3: " + dItem.j3.note.trim());
+        if (dayNotes.length) notes.push("[H" + d + "] " + dayNotes.join(", "));
+      }
+
+      rows.push({
+        idx: c,
+        name: state.classes[c],
+        j1: acc1.avg,
+        j1Days: acc1.daysCount,
+        j2: acc2.avg,
+        j2Days: acc2.daysCount,
+        j3: acc3.avg,
+        j3Days: acc3.daysCount,
+        finalScore: finalVal,
+        noteText: notes.length ? notes.join(" | ") : "-"
+      });
+    }
+
+    var validRows = rows.filter(function(r) { return r.finalScore !== null; });
+    var avg = 0;
+    if (validRows.length > 0) {
+      var s = validRows.reduce(function(a, b) { return a + b.finalScore; }, 0);
+      avg = Math.round((s / validRows.length) * 100) / 100;
+    }
+
+    var sorted = rows.slice().sort(function(a, b) {
+      if (a.finalScore === null && b.finalScore === null) return a.idx - b.idx;
+      if (a.finalScore === null) return 1;
+      if (b.finalScore === null) return -1;
+      if (b.finalScore !== a.finalScore) return b.finalScore - a.finalScore;
+      return a.idx - b.idx;
+    });
+
+    return {
+      rows: rows,
+      sorted: sorted,
+      filled: filled,
+      total: 240,
+      avg: avg,
+      top: (sorted.length > 0 && sorted[0].finalScore !== null) ? sorted[0] : null
+    };
+  }
+
+  function renderAdminJudgeScoreCell(td, val, daysCount) {
+    if (val === null) {
+      td.textContent = "-";
+      td.style.color = "#64748b";
+      return;
+    }
+    var main = document.createElement("span");
+    main.style.fontWeight = "800";
+    main.textContent = val.toFixed(2);
+    var sub = document.createElement("span");
+    sub.className = "sub-days";
+    sub.textContent = "(" + daysCount + "/5 hr)";
+    td.appendChild(main);
+    td.appendChild(sub);
+  }
+
+  function drawAdminOverview() {
+    var st = compute5DayStats();
+    document.getElementById("kpiProgress").textContent = st.filled + " / " + st.total;
+    document.getElementById("kpiProgressPct").textContent =
+      ((st.filled / st.total) * 100).toFixed(1) + "% Total Entri 5 Hari Selesai";
+    document.getElementById("kpiAvg").textContent = st.avg.toFixed(2);
+    document.getElementById("kpiTopScore").textContent = st.top ? st.top.finalScore.toFixed(2) : "0.00";
+    document.getElementById("kpiTopClass").textContent = st.top ? st.top.name : "Belum ada nilai masuk";
+    document.getElementById("podiumDayLabel").textContent = "Akumulasi Hari 1 s.d. 5";
+    document.getElementById("thNoteDay").textContent = "Catatan Juri (5 Hari)";
+
+    var pGrid = document.getElementById("podiumGrid");
+    pGrid.innerHTML = "";
+    var pCfg = [
+      { i: 0, label: "Peringkat #1", cls: "rank-1" },
+      { i: 1, label: "Peringkat #2", cls: "rank-2" },
+      { i: 2, label: "Peringkat #3", cls: "rank-3" }
+    ];
+    pCfg.forEach(function(item) {
+      var r = st.sorted[item.i];
+      var has = r && r.finalScore !== null;
+      var box = document.createElement("div");
+      box.className = "podium-box " + item.cls;
+
+      var d1 = document.createElement("div");
+      d1.className = "podium-pos";
+      d1.textContent = item.label;
+
+      var d2 = document.createElement("div");
+      d2.className = "podium-name";
+      d2.textContent = has ? r.name : "-";
+
+      var d3 = document.createElement("div");
+      d3.className = "podium-pts";
+      d3.textContent = has ? r.finalScore.toFixed(2) : "0.00";
+
+      box.appendChild(d1);
+      box.appendChild(d2);
+      box.appendChild(d3);
+      pGrid.appendChild(box);
+    });
+
+    var rBody = document.getElementById("rekapTbody");
+    rBody.innerHTML = "";
+    st.rows.forEach(function(r, idx) {
+      var tr = document.createElement("tr");
+
+      var tdNo = document.createElement("td");
+      tdNo.textContent = String(idx + 1);
+      tdNo.style.fontWeight = "700";
+
+      var tdName = document.createElement("td");
+      tdName.textContent = r.name;
+      tdName.style.fontWeight = "700";
+
+      var tdJ1 = document.createElement("td");
+      renderAdminJudgeScoreCell(tdJ1, r.j1, r.j1Days);
+
+      var tdJ2 = document.createElement("td");
+      renderAdminJudgeScoreCell(tdJ2, r.j2, r.j2Days);
+
+      var tdJ3 = document.createElement("td");
+      renderAdminJudgeScoreCell(tdJ3, r.j3, r.j3Days);
+
+      var tdFin = document.createElement("td");
+      tdFin.style.fontWeight = "800";
+      tdFin.style.color = r.finalScore !== null ? "#0f766e" : "#64748b";
+      tdFin.textContent = r.finalScore !== null ? r.finalScore.toFixed(2) : "-";
+
+      var tdNote = document.createElement("td");
+      tdNote.textContent = r.noteText;
+
+      tr.appendChild(tdNo);
+      tr.appendChild(tdName);
+      tr.appendChild(tdJ1);
+      tr.appendChild(tdJ2);
+      tr.appendChild(tdJ3);
+      tr.appendChild(tdFin);
+      tr.appendChild(tdNote);
+      rBody.appendChild(tr);
+    });
+
+    var sBody = document.getElementById("standingsTbody");
+    sBody.innerHTML = "";
+    st.sorted.forEach(function(r, pos) {
+      var tr = document.createElement("tr");
+
+      var tdPos = document.createElement("td");
+      tdPos.textContent = "#" + (pos + 1);
+      tdPos.style.fontWeight = "800";
+      tdPos.style.color = pos < 3 ? "#b45309" : "#0f172a";
+
+      var tdName = document.createElement("td");
+      tdName.textContent = r.name;
+      tdName.style.fontWeight = "700";
+
+      var tdJ1 = document.createElement("td");
+      renderAdminJudgeScoreCell(tdJ1, r.j1, r.j1Days);
+
+      var tdJ2 = document.createElement("td");
+      renderAdminJudgeScoreCell(tdJ2, r.j2, r.j2Days);
+
+      var tdJ3 = document.createElement("td");
+      renderAdminJudgeScoreCell(tdJ3, r.j3, r.j3Days);
+
+      var tdFin = document.createElement("td");
+      tdFin.style.fontWeight = "800";
+      tdFin.style.color = r.finalScore !== null ? "#0f766e" : "#64748b";
+      tdFin.textContent = r.finalScore !== null ? r.finalScore.toFixed(2) : "-";
+
+      var tdPr = document.createElement("td");
+      var bdg = document.createElement("span");
+      bdg.className = "badge-pred";
+      bdg.textContent = getPredikatText(r.finalScore);
+      tdPr.appendChild(bdg);
+
+      tr.appendChild(tdPos);
+      tr.appendChild(tdName);
+      tr.appendChild(tdJ1);
+      tr.appendChild(tdJ2);
+      tr.appendChild(tdJ3);
+      tr.appendChild(tdFin);
+      tr.appendChild(tdPr);
+      sBody.appendChild(tr);
+    });
+
+    document.getElementById("btnToggleLock").textContent =
+      state.locked ? "Buka Kunci Penilaian" : "Kunci Penilaian";
+  }
+
+  function drawAdminSettings() {
+    var grid = document.getElementById("classInputsGrid");
+    grid.innerHTML = "";
+    for (var i = 0; i < 16; i++) {
+      var fg = document.createElement("div");
+      fg.className = "form-group";
+      var lb = document.createElement("label");
+      lb.textContent = "Kelas #" + (i + 1);
+      lb.setAttribute("for", "clsEdit_" + i);
+      var ip = document.createElement("input");
+      ip.type = "text";
+      ip.id = "clsEdit_" + i;
+      ip.className = "txt-input";
+      ip.value = state.classes[i];
+      fg.appendChild(lb);
+      fg.appendChild(ip);
+      grid.appendChild(fg);
+    }
+
+    document.getElementById("tokAdmin").value = state.tokens.admin;
+    document.getElementById("tokJ1").value = state.tokens.j1;
+    document.getElementById("tokJ2").value = state.tokens.j2;
+    document.getElementById("tokJ3").value = state.tokens.j3;
+    document.getElementById("gasUrlInput").value = state.gasUrl || "";
+    document.getElementById("gasCodePre").textContent = buildGasCode();
+  }
+
+  document.getElementById("btnSaveClasses").addEventListener("click", function() {
+    var arr = [];
+    for (var i = 0; i < 16; i++) {
+      var el = document.getElementById("clsEdit_" + i);
+      var v = el ? String(el.value || "").trim() : "";
+      arr.push(v || DEF_CLASSES[i]);
+    }
+    state.classes = arr;
+    saveState(true);
+    draw();
+    notify("Daftar kelas disimpan.");
+  });
+
+  document.getElementById("btnSaveTokens").addEventListener("click", function() {
+    var a = String(document.getElementById("tokAdmin").value || "").trim().toUpperCase();
+    var j1 = String(document.getElementById("tokJ1").value || "").trim().toUpperCase();
+    var j2 = String(document.getElementById("tokJ2").value || "").trim().toUpperCase();
+    var j3 = String(document.getElementById("tokJ3").value || "").trim().toUpperCase();
+    if (!a || !j1 || !j2 || !j3) {
+      notify("Semua token wajib diisi.");
+      return;
+    }
+    if (new Set([a, j1, j2, j3]).size !== 4) {
+      notify("Token tiap peran harus berbeda.");
+      return;
+    }
+    state.tokens = { admin: a, j1: j1, j2: j2, j3: j3 };
+    saveState(true);
+    notify("Token disimpan.");
+  });
+
+  document.getElementById("btnResetTokens").addEventListener("click", function() {
+    state.tokens = {
+      admin: DEF_TOKENS.admin,
+      j1: DEF_TOKENS.j1,
+      j2: DEF_TOKENS.j2,
+      j3: DEF_TOKENS.j3
+    };
+    saveState(true);
+    drawAdminSettings();
+    notify("Token direset ke bawaan.");
+  });
+
+  document.getElementById("btnSaveGas").addEventListener("click", function() {
+    state.gasUrl = String(document.getElementById("gasUrlInput").value || "").trim();
+    saveState(true);
+    startGasPolling();
+    drawBadges();
+    notify("URL GAS disimpan & sinkronisasi aktif.");
+  });
+
+  document.getElementById("btnCopyGas").addEventListener("click", function() {
+    copyToClip(buildGasCode(), "Kode Code.gs disalin.");
+  });
+
+  document.getElementById("btnRefreshNow").addEventListener("click", function() {
+    try {
+      var rawLocal = window.localStorage.getItem(STORE_KEY);
+      if (rawLocal) applyRemoteState(JSON.parse(rawLocal), "Sinkron Lokal");
+    } catch (err) {}
+    if (state.gasUrl) {
+      fetchGasLatest(true);
+    } else {
+      draw();
+      notify("Data lokal diperbarui. Isi URL GAS untuk sinkronisasi lintas perangkat.");
+    }
+  });
+
+  document.getElementById("btnToggleLock").addEventListener("click", function() {
+    state.locked = !state.locked;
+    saveState(true);
+    draw();
+    notify(state.locked ? "Penilaian dikunci." : "Penilaian dibuka.");
+  });
+
+  document.getElementById("btnPrint").addEventListener("click", function() {
+    window.print();
+  });
+
+  function escCsv(val) {
+    var s = String(val === null || val === undefined ? "" : val);
+    var need = false;
+    for (var i = 0; i < s.length; i++) {
+      var ch = s.charCodeAt(i);
+      if (ch === 34 || ch === 44 || ch === 10 || ch === 13) {
+        need = true;
+        break;
+      }
+    }
+    return need ? ('"' + s.split('"').join('""') + '"') : s;
+  }
+
+  document.getElementById("btnCsv").addEventListener("click", function() {
+    var st = compute5DayStats();
+    var lines = [];
+    lines.push([
+      "Peringkat", "Nama Kelas", "Periode",
+      "Juri 1 (Maulana) - Akumulasi 5 Hari", "Hari Dinilai J1",
+      "Juri 2 (Rika) - Akumulasi 5 Hari", "Hari Dinilai J2",
+      "Juri 3 (Agus Saepudin) - Akumulasi 5 Hari", "Hari Dinilai J3",
+      "Nilai Akhir Akumulasi", "Predikat", "Catatan Juri (5 Hari)"
+    ].map(escCsv).join(","));
+
+    st.sorted.forEach(function(r, idx) {
+      lines.push([
+        idx + 1,
+        r.name,
+        "Akumulasi 5 Hari",
+        r.j1 !== null ? r.j1.toFixed(2) : "",
+        r.j1Days + "/5",
+        r.j2 !== null ? r.j2.toFixed(2) : "",
+        r.j2Days + "/5",
+        r.j3 !== null ? r.j3.toFixed(2) : "",
+        r.j3Days + "/5",
+        r.finalScore !== null ? r.finalScore.toFixed(2) : "",
+        getPredikatText(r.finalScore),
+        r.noteText
+      ].map(escCsv).join(","));
+    });
+
+    var bom = String.fromCharCode(65279);
+    var crlf = String.fromCharCode(13, 10);
+    var blob = new Blob([bom + lines.join(crlf)], { type: "text/csv;charset=utf-8;" });
+    saveBlob(blob, "Rekap-Akumulasi-5Hari-SDN190.csv");
+    notify("CSV Akumulasi 5 Hari diunduh.");
+  });
+
+  document.getElementById("btnJsonOut").addEventListener("click", function() {
+    var blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json;charset=utf-8;" });
+    saveBlob(blob, "Data-Lomba-Kelas-SDN190.json");
+    notify("JSON diekspor.");
+  });
+
+  document.getElementById("inputJsonIn").addEventListener("change", function(ev) {
+    var file = ev.target.files && ev.target.files[0];
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function(e) {
+      try {
+        state = sanitizeState(JSON.parse(String(e.target.result || "")));
+        saveState(true);
+        draw();
+        notify("JSON diimpor.");
+      } catch (err) {
+        notify("File JSON tidak valid.");
+      }
+    };
+    reader.readAsText(file);
+    this.value = "";
+  });
+
+  function saveBlob(blob, fname) {
+    var url = window.URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = fname;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function() { window.URL.revokeObjectURL(url); }, 1000);
+  }
+
+  function buildGasCode() {
+    var nl = String.fromCharCode(10);
+    return [
+      "function doGet(e) {",
+      "  var ss = SpreadsheetApp.getActiveSpreadsheet();",
+      "  var sh = ss.getSheetByName('StateData') || ss.insertSheet('StateData');",
+      "  var raw = sh.getRange('A1').getValue();",
+      "  var payload = raw ? JSON.parse(raw) : null;",
+      "  return ContentService.createTextOutput(JSON.stringify({ ok: true, payload: payload })).setMimeType(ContentService.MimeType.JSON);",
+      "}",
+      "",
+      "function doPost(e) {",
+      "  var ss = SpreadsheetApp.getActiveSpreadsheet();",
+      "  var sh = ss.getSheetByName('StateData') || ss.insertSheet('StateData');",
+      "  var body = JSON.parse(e.postData.contents || '{}');",
+      "  if (body.payload) {",
+      "    sh.getRange('A1').setValue(JSON.stringify(body.payload));",
+      "    writeRekap(ss, body.payload);",
+      "  }",
+      "  return ContentService.createTextOutput(JSON.stringify({ ok: true })).setMimeType(ContentService.MimeType.JSON);",
+      "}",
+      "",
+      "function writeRekap(ss, payload) {",
+      "  var rk = ss.getSheetByName('RekapNilai') || ss.insertSheet('RekapNilai');",
+      "  rk.clearContents();",
+      "  rk.appendRow(['Hari', 'Kelas', 'Juri 1', 'Juri 2', 'Juri 3', 'Nilai Akhir', 'Catatan']);",
+      "  var cls = payload.classes || [];",
+      "  var sc = payload.scores || {};",
+      "  for (var d = 1; d <= 5; d++) {",
+      "    var dObj = sc[d] || sc[String(d)] || {};",
+      "    for (var c = 0; c < cls.length; c++) {",
+      "      var cObj = dObj[c] || dObj[String(c)] || {};",
+      "      var t1 = calcT(cObj.j1), t2 = calcT(cObj.j2), t3 = calcT(cObj.j3);",
+      "      var arr = [t1, t2, t3].filter(function(x) { return x !== null; });",
+      "      var avg = arr.length ? (arr.reduce(function(a, b) { return a + b; }, 0) / arr.length) : '';",
+      "      var notes = ['j1', 'j2', 'j3'].map(function(k) { return (cObj[k] && cObj[k].note) ? (k.toUpperCase() + ': ' + cObj[k].note) : ''; }).filter(Boolean).join(' | ');",
+      "      rk.appendRow(['Hari ' + d, cls[c], t1 === null ? '' : t1.toFixed(2), t2 === null ? '' : t2.toFixed(2), t3 === null ? '' : t3.toFixed(2), avg === '' ? '' : Number(avg).toFixed(2), notes]);",
+      "    }",
+      "  }",
+      "}",
+      "",
+      "function calcT(e) {",
+      "  if (!e || e.a === '' || e.b === '' || e.c === '' || e.d === '') return null;",
+      "  var a = Number(e.a), b = Number(e.b), c = Number(e.c), d = Number(e.d);",
+      "  if ([a, b, c, d].some(isNaN)) return null;",
+      "  return Math.round(((((a * 0.30) + (b * 0.30) + (c * 0.20) + (d * 0.20)) / 4) * 100)) * 100 / 10000;",
+      "}"
+    ].join(nl);
+  }
+
+  draw();
+  if (role && state.gasUrl) startGasPolling();
+})();
+</script>
+</body>
+</html>
